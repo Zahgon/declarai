@@ -27,33 +27,12 @@ class ReSTDocstringParser(BaseDocStringParser):
 
     @property
     def freeform(self) -> DocstringFreeform:
-        if not self.docstring:
-            return ""
-        freeform = re.search(reST_FREEFORM_REGEX, self.docstring).group().strip()
-        return freeform
+        pass
 
     @property
     def params(self) -> DocstringParams:
-        params = [
-            param.group().strip()
-            for param in re.finditer(reST_PARAMS_REGEX, self.docstring)
-        ]
-        params_dict = {}
-        for param in params:
-            param = param.replace(reST_PARAM_KEY, "").strip()
-            param_name, doc = param.split(":")
-            params_dict[param_name] = doc.strip()
-        return params_dict
+        pass
 
     @property
     def returns(self) -> DocstringReturn:
-        if not self.docstring:
-            return "", ""
-        matched_returns = re.search(reST_RETURN_REGEX, self.docstring)
-        if matched_returns:
-            returns = matched_returns.group().strip()
-            returns = returns.replace(reST_RETURN_KEY, "").strip()
-            return_name, return_doc = returns.split(":")
-            return return_name, return_doc.strip()
-
-        return "", ""
+        pass

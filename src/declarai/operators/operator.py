@@ -59,13 +59,7 @@ class BaseOperator:
         Returns:
 
         """
-        if self._call_streaming is not None:
-            return self._call_streaming
-
-        if hasattr(self.llm, "streaming"):
-            return self.llm.streaming
-
-        return False
+        pass
 
     @abstractmethod
     def compile_template(self) -> CompiledTemplate:
@@ -81,12 +75,7 @@ class BaseOperator:
             Dict[str, List[Message]]: A dictionary containing a list of messages.
 
         """
-        template = self.compile_template()
-        if kwargs:
-            template[-1].message = format_prompt_msg(
-                _string=template[-1].message, **kwargs
-            )
-        return {"messages": template}
+        pass
 
     # Should add validate that llm params are valid part of the llm (attach llmparams on base operator?)
     def predict(
@@ -102,11 +91,7 @@ class BaseOperator:
         Returns:
             The response from the LLM
         """
-        llm_params = llm_params or self.llm_params  # Order is important -
-        if self.streaming is not None:
-            llm_params["stream"] = self.streaming  # streaming should be the last param
-        # provided params during execution should override the ones provided during initialization
-        return self.llm.predict(**self.compile(**kwargs), **llm_params)
+        pass
 
     def parse_output(self, output: str) -> Any:
         """
@@ -117,7 +102,7 @@ class BaseOperator:
         Returns:
             Any parsed output
         """
-        return self.parsed.parse(output)
+        pass
 
 
 class BaseChatOperator(BaseOperator):
@@ -155,43 +140,14 @@ class BaseChatOperator(BaseOperator):
         )
 
     def _compile_output_prompt(self, template) -> str:
-        if not self.parsed_send_func.has_any_return_defs:
-            logger.warning(
-                "Couldn't create output schema for function %s."
-                "Falling back to unstructured output."
-                "Please add at least one of the following: return type, return doc, return name",
-                self.parsed_send_func.name,
-            )
-            return ""
-
-        signature_return = self.parsed_send_func.signature_return
-        return_name, return_doc = self.parsed_send_func.docstring_return
-        return compile_output_prompt(
-            return_type=signature_return.str_schema,
-            str_schema=return_name,
-            return_docstring=return_doc,
-            return_magic=self.parsed_send_func.magic.return_name,
-            structured=self.parsed_send_func.has_structured_return_type,
-            structured_template=template,
-        )
+        pass
 
     def compile_template(self) -> Message:
         """
         Compiles the system prompt.
         Returns: The compiled system message
         """
-        structured_template = StructuredOutputChatPrompt
-        if self.parsed_send_func:
-            output_schema = self._compile_output_prompt(structured_template)
-        else:
-            output_schema = None
-
-        if output_schema:
-            compiled_system_prompt = f"{self.system}/n{output_schema}"
-        else:
-            compiled_system_prompt = self.system
-        return Message(message=compiled_system_prompt, role=MessageRole.system)
+        pass
 
     def compile(self, messages: List[Message], **kwargs) -> CompiledTemplate:
-        system_message = self.compile_template()
-        return dict(messages=[system_message] + messages)
+        pass

@@ -58,25 +58,12 @@ class MongoDBMessageHistory(BaseChatMessageHistory):
     @property
     def history(self) -> List[Message]:
         """Retrieve the messages from MongoDB"""
-        cursor = self.collection.find({"SessionId": self.session_id})
-
-        if cursor:
-            items = [json.loads(document["History"]) for document in cursor]
-        else:
-            items = []
-
-        messages = [Message.parse_obj(obj=dict_item) for dict_item in items]
-        return messages
+        pass
 
     def add_message(self, message: Message) -> None:
         """Append the message to the record in MongoDB"""
-        self.collection.insert_one(
-            {
-                "SessionId": self.session_id,
-                "History": json.dumps(message.dict()),
-            }
-        )
+        pass
 
     def clear(self) -> None:
         """Clear session memory from MongoDB"""
-        self.collection.delete_many({"SessionId": self.session_id})
+        pass

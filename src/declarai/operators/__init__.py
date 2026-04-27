@@ -46,16 +46,7 @@ def resolve_llm(provider: str, model: str = None, **kwargs) -> LLM:
     Returns:
         llm (LLM): instance
     """
-    if provider == ProviderOpenai:
-        model = LLMSettings(
-            provider=provider,
-            model=model,
-            version=kwargs.pop("version", None),
-            **kwargs,
-        ).model
-
-    llm_instance = llm_registry.resolve(provider, model, **kwargs)
-    return llm_instance
+    pass
 
 
 @overload
@@ -84,4 +75,4 @@ def resolve_operator(llm_instance: LLM, operator_type: str):
         Operator type class
 
     """
-    return operator_registry.resolve(llm_instance, operator_type)
+    pass

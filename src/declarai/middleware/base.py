@@ -30,9 +30,7 @@ class TaskMiddleware:
         Returns:
 
         """
-        for chunk in self._task._exec(self._kwargs):
-            yield chunk
-        self.after(self._task)
+        pass
 
     def __call__(self) -> Any:
         """

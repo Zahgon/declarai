@@ -43,17 +43,12 @@ class FileMessageHistory(BaseChatMessageHistory):
     @property
     def history(self) -> List[Message]:
         """Retrieve the messages from the local file"""
-        items: List[Dict] = json.loads(self.file_path.read_text())
-        messages = [Message.parse_obj(obj=dict_item) for dict_item in items]
-        return messages
+        pass
 
     def add_message(self, message: Message) -> None:
         """Append the message to the record in the local file"""
-        messages = self.history.copy()
-        messages.append(message)
-        messages_dict = [msg.dict() for msg in messages]
-        self.file_path.write_text(json.dumps(messages_dict))
+        pass
 
     def clear(self) -> None:
         """Clear session memory from the local file"""
-        self.file_path.write_text(json.dumps([]))
+        pass

@@ -32,7 +32,7 @@ class LoggingMiddleware(TaskMiddleware):
         """
         Before execution of the task, set the start time.
         """
-        self.start_time = time()
+        pass
 
     def after(self, task: TaskType):
         """
@@ -44,15 +44,4 @@ class LoggingMiddleware(TaskMiddleware):
             (Dict[str, Any]): the task details like execution time, task name, template, compiled template, result, time.
 
         """
-        end_time = time() - self.start_time
-        log_record = {
-            "task_name": task.__name__,
-            "llm_model": task.llm_response.model,
-            "template": str(task.compile()),
-            "call_kwargs": str(self._kwargs),
-            "compiled_template": str(task.compile(**self._kwargs)),
-            "result": task.llm_response.response,
-            "time": end_time,
-        }
-        logger.info(log_record)
-        print(log_record)
+        pass

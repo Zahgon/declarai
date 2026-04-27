@@ -23,14 +23,14 @@ class InMemoryMessageHistory(BaseChatMessageHistory, BaseModel):
         Returns the list of messages stored in memory.
         :return: List of messages
         """
-        return self.messages
+        pass
 
     def add_message(self, message: Message) -> None:
         """
         Adds a message to the list of messages stored in memory.
         :param message: the message content and role
         """
-        self.messages.append(message)
+        pass
 
     def clear(self) -> None:
-        self.messages = []
+        pass

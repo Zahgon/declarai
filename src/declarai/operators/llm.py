@@ -93,9 +93,7 @@ class LLMSettings:
         In any case you can always pass the full model name in the model parameter and leave the
         sub_model parameter empty if you prefer.
         """
-        if self.version and with_version:
-            return f"{self._model}{delimiter}{self.version}"
-        return self._model
+        pass
 
 
 class BaseLLM:

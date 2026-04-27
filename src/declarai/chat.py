@@ -116,17 +116,10 @@ class Chat(BaseTask, metaclass=ChatMeta):
         self.__set_memory()
 
     def __set_system_prompt(self, system: str, **kwargs) -> str:
-        if system:
-            self.operator.system = system
-        if kwargs:
-            formatted_system = format_prompt_msg(self.operator.system, **kwargs)
-            self.operator.system = formatted_system
-
-        return self.operator.system
+        pass
 
     def __set_memory(self):
-        if self.greeting and len(self._chat_history.history) == 0:
-            self.add_message(message=self.greeting, role=MessageRole.assistant)
+        pass
 
     @property
     def conversation(self) -> List[Message]:
@@ -134,7 +127,7 @@ class Chat(BaseTask, metaclass=ChatMeta):
         Returns:
              a list of messages exchanged in the chat. Keep in mind this list does not include the first system message.
         """
-        return self._chat_history.history
+        pass
 
     def compile(self, **kwargs) -> List[Message]:
         """
@@ -147,9 +140,7 @@ class Chat(BaseTask, metaclass=ChatMeta):
         Returns: List[Message] - The compiled messages that will be sent to the LLM.
 
         """
-        messages = kwargs.pop("messages", None) or self._chat_history.history
-        compiled = self.operator.compile(messages=messages, **kwargs)
-        return compiled
+        pass
 
     def add_message(self, message: str, role: MessageRole) -> None:
         """
@@ -158,14 +149,13 @@ class Chat(BaseTask, metaclass=ChatMeta):
             message (str): The message to add to the chat history.
             role (MessageRole): The role of the message (assistant, user, system, etc.)
         """
-        self._chat_history.add_message(Message(message=message, role=role))
+        pass
 
     def stream_cleanup(self, last_chunk: LLMResponse) -> None:
         """
         Add the combined response to the database and run any other cleanup logic.
         """
-        super().stream_cleanup(last_chunk)
-        self.add_message(last_chunk.response, role=MessageRole.assistant)
+        pass
 
     def _exec(self, kwargs) -> Any:
         """
@@ -177,26 +167,10 @@ class Chat(BaseTask, metaclass=ChatMeta):
         Returns:
              The raw response from the LLM, together with the metadata.
         """
-        if self.operator.streaming:
-            # Use the stream_handler generator if streaming is enabled
-            stream = self.stream_handler(self.operator.predict(**kwargs))
-            self.llm_stream_response = stream
-            return self.llm_stream_response
-        else:
-            self.llm_response = self.operator.predict(**kwargs)
-            self.add_message(self.llm_response.response, role=MessageRole.assistant)
-            if self.operator.parsed_send_func:
-                return self.operator.parsed_send_func.parse(self.llm_response.response)
-            return self.llm_response.response
+        pass
 
     def _exec_middlewares(self, kwargs) -> Any:
-        if self.middlewares:
-            exec_with_middlewares = None
-            for middleware in self.middlewares:
-                exec_with_middlewares = middleware(self, self._call_kwargs)
-            if exec_with_middlewares:
-                return exec_with_middlewares()
-        return self._exec(kwargs)
+        pass
 
     def __call__(
         self, *, messages: List[Message], llm_params: LLMParamsType = None
@@ -241,10 +215,7 @@ class Chat(BaseTask, metaclass=ChatMeta):
             Final response from the LLM, after parsing.
 
         """
-        self.add_message(message, role=MessageRole.user)
-        return self(
-            messages=self._chat_history.history, llm_params=llm_params, **kwargs
-        )
+        pass
 
 
 class ChatDecorator:
@@ -337,44 +308,4 @@ class ChatDecorator:
             ```
 
         """
-        operator_type = resolve_operator(self.llm, operator_type="chat")
-
-        def wrap(cls) -> Type[Chat]:
-            non_private_methods = {
-                method_name: method
-                for method_name, method in cls.__dict__.items()
-                if not method_name.startswith("__") and callable(method)
-            }
-            if "send" in non_private_methods:
-                non_private_methods.pop("send")
-
-            parsed_cls = PythonParser(cls)
-
-            _decorator_kwargs = dict(
-                operator=operator_type(
-                    llm=self.llm,
-                    parsed=parsed_cls,
-                    llm_params=llm_params,
-                    streaming=streaming,
-                ),
-                middlewares=middlewares,
-                chat_history=chat_history,
-                greeting=greeting,
-                system=system,
-            )
-
-            new_chat: Type[Chat] = type(cls.__name__, (Chat,), {})  # noqa
-            new_chat.__name__ = cls.__name__
-            new_chat._init_args = ()  # any positional arguments
-            new_chat._init_kwargs = _decorator_kwargs
-            for method_name, method in non_private_methods.items():
-                if isinstance(method, Task):
-                    _method = method
-                else:
-                    _method = partial(method, new_chat)
-                setattr(new_chat, method_name, _method)
-            return new_chat
-
-        if cls is None:
-            return wrap
-        return wrap(cls)
+        pass

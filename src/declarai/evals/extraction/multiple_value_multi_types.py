@@ -12,7 +12,7 @@ def multi_value_multi_type_extraction(
     :param info_fields: The information fields to extract
     :return: A mapping of extracted info field to the extracted value
     """
-    return Declarai.magic(text=text, info_fields=info_fields)
+    pass
 
 
 multi_value_multi_type_extraction_kwargs = {

@@ -46,23 +46,7 @@ class LLMRegistry:
         Returns:
             An LLM instance.
         """
-        if not model:
-            model = "default"
-        provider_registry = self._registry.get(provider, {})
-
-        llm_cls = provider_registry.get(model)
-        if not llm_cls:
-            # If the specific model isn't found, fall back to the default.
-            llm_cls = provider_registry.get("default")
-
-        if not llm_cls:
-            raise NotImplementedError(
-                f"LLMProvider : {provider} or model: {model} not implemented"
-            )
-        try:
-            return llm_cls(model=model, **kwargs)
-        except TypeError:
-            return llm_cls(**kwargs)
+        pass
 
 
 llm_registry = LLMRegistry()
@@ -122,23 +106,7 @@ class OperatorRegistry:
             An operator class.
 
         """
-        default_model = "default"
-        provider = llm_instance.provider
-        operator_registry = self._registry.get(provider, {})
-
-        specific_operator_registry = operator_registry.get(operator_type, {})
-        operator_cls = specific_operator_registry.get(llm_instance.model)
-
-        if not operator_cls:
-            # If the specific model isn't found, fall back to the default.
-            operator_cls = specific_operator_registry.get(default_model)
-
-        if not operator_cls:
-            raise NotImplementedError(
-                f"Operator type : {operator_type} for provider: {provider} or model: {llm_instance.model} not implemented"
-            )
-
-        return operator_cls
+        pass
 
 
 operator_registry = OperatorRegistry()
@@ -158,8 +126,7 @@ def register_llm(provider: str, model: Optional[str] = "default"):
     """
 
     def decorator(cls):
-        llm_registry.register(provider, cls, model)
-        return cls
+        pass
 
     return decorator
 
@@ -181,7 +148,6 @@ def register_operator(
     """
 
     def decorator(cls):
-        operator_registry.register(provider, operator_type, cls, model)
-        return cls
+        pass
 
     return decorator

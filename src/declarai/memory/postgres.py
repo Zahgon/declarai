@@ -48,45 +48,24 @@ class PostgresMessageHistory(BaseChatMessageHistory):
 
     def _initialize_tables(self):
         """Initialize the tables if they don't exist."""
-        create_table_query = f"""CREATE TABLE IF NOT EXISTS {self.table_name} (
-            id SERIAL PRIMARY KEY,
-            session_id TEXT NOT NULL,
-            message JSONB NOT NULL
-        );"""
-        self.cursor.execute(create_table_query)
-        self.conn.commit()
+        pass
 
     @property
     def history(self) -> List[Message]:
         """Retrieve the messages from the database."""
-        query = (
-            f"SELECT message FROM {self.table_name} WHERE session_id = %s ORDER BY id;"
-        )
-        self.cursor.execute(query, (self.session_id,))
-        rows = self.cursor.fetchall()
-        messages = [Message.parse_obj(row[0]) for row in rows]
-        return messages
+        pass
 
     def add_message(self, message: Message) -> None:
         """Add a message to the database."""
-        from psycopg2 import sql
-
-        query = sql.SQL("INSERT INTO {} (session_id, message) VALUES (%s, %s);").format(
-            sql.Identifier(self.table_name)
-        )
-        self.cursor.execute(query, (self.session_id, json.dumps(message.dict())))
-        self.conn.commit()
+        pass
 
     def clear(self) -> None:
         """Clear session memory from the database."""
-        query = f"DELETE FROM {self.table_name} WHERE session_id = %s;"
-        self.cursor.execute(query, (self.session_id,))
-        self.conn.commit()
+        pass
 
     def close(self):
         """Close cursor and connection."""
-        self.cursor.close()
-        self.conn.close()
+        pass
 
     def __del__(self):
         """Destructor to close cursor and connection."""

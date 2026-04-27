@@ -11,7 +11,7 @@ def structured_open_ended(name: str, skills: List[str]) -> Dict[str, Any]:
     :param skills: The skills of the person
     :return: The generated business profile
     """
-    return Declarai.magic(name=name, skills=skills)
+    pass
 
 
 structured_open_ended_kwargs = {

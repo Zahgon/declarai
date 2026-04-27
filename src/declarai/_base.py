@@ -33,7 +33,7 @@ class BaseTask:
         Returns: The LLM parameters
 
         """
-        return self.operator.llm_params
+        pass
 
     @abstractmethod
     def _exec(self, kwargs: dict) -> Any:
@@ -88,16 +88,10 @@ class BaseTask:
         A generator that yields each chunk from the stream and collects them in a buffer.
         After the stream is exhausted, it runs the cleanup logic.
         """
-        response_buffer = []
-        for chunk in stream:
-            response_buffer.append(chunk)
-            yield chunk
-
-        # After the stream is exhausted, run the cleanup logic
-        self.stream_cleanup(response_buffer[-1])
+        pass
 
     def stream_cleanup(self, last_chunk: LLMResponse):
-        self.llm_response = last_chunk
+        pass
 
 
 TaskType = TypeVar("TaskType", bound=BaseTask)

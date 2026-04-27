@@ -54,39 +54,10 @@ class OpenAITaskOperator(BaseOperator):
                 c: {c}
             ```
         """
-        inputs = ""
-
-        if not self.parsed.signature_kwargs.keys():
-            return inputs
-
-        for i, param in enumerate(self.parsed.signature_kwargs.keys()):
-            if i == 0:
-                inputs += INPUT_LINE_TEMPLATE.format(param=param)
-                continue
-            inputs += NEW_LINE_INPUT_LINE_TEMPLATE.format(param=param)
-
-        return INPUTS_TEMPLATE.format(inputs=inputs)
+        pass
 
     def _compile_output_prompt(self, template) -> str:
-        if not self.parsed.has_any_return_defs:
-            logger.warning(
-                "Couldn't create output schema for function %s."
-                "Falling back to unstructured output."
-                "Please add at least one of the following: return type, return doc, return name",
-                self.parsed.name,
-            )
-            return ""
-
-        signature_return = self.parsed.signature_return
-        return_name, return_doc = self.parsed.docstring_return
-        return compile_output_prompt(
-            return_type=signature_return.str_schema,
-            str_schema=return_name,
-            return_docstring=return_doc,
-            return_magic=self.parsed.magic.return_name,
-            structured=self.parsed.has_structured_return_type,
-            structured_template=template,
-        )
+        pass
 
     def compile_template(self) -> CompiledTemplate:
         """
@@ -97,24 +68,7 @@ class OpenAITaskOperator(BaseOperator):
             Dict[str, List[Message]]: A dictionary containing a list of messages.
 
         """
-        instruction_template = InstructFunctionTemplate
-        structured_template = StructuredOutputInstructionPrompt
-        output_schema = self._compile_output_prompt(structured_template)
-
-        messages = []
-        if output_schema:
-            messages.append(Message(message=output_schema, role=MessageRole.system))
-
-        if not can_be_jinja(self.parsed.docstring_freeform):
-            instruction_message = instruction_template.format(
-                input_instructions=self.parsed.docstring_freeform,
-                input_placeholder=self._compile_input_placeholder(),
-            )
-        else:
-            instruction_message = self.parsed.docstring_freeform
-
-        messages.append(Message(message=instruction_message, role=MessageRole.user))
-        return messages
+        pass
 
 
 @register_operator(provider="azure-openai", operator_type="task")

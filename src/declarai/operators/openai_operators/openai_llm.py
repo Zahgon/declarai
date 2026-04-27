@@ -68,7 +68,7 @@ class BaseOpenAILLM(BaseLLM):
         Returns:
             bool: True if the LLM is streaming, False otherwise
         """
-        return self.stream
+        pass
 
     def predict(
         self,
@@ -97,35 +97,7 @@ class BaseOpenAILLM(BaseLLM):
             LLMResponse: The response from the LLM
 
         """
-        if stream is None:
-            stream = self.stream
-        openai_messages = [{"role": m.role, "content": m.message} for m in messages]
-        res = self.openai.ChatCompletion.create(
-            model=model or self.model,
-            messages=openai_messages,
-            temperature=temperature,
-            max_tokens=max_tokens,
-            top_p=top_p,
-            frequency_penalty=frequency_penalty,
-            presence_penalty=presence_penalty,
-            api_key=self.api_key,
-            api_type=self.api_type,
-            stream=stream,
-            **self._kwargs,
-        )
-
-        if stream:
-            return handle_streaming_response(res)
-
-        else:
-            return LLMResponse(
-                response=res.choices[0]["message"]["content"],
-                model=res.model,
-                prompt_tokens=res["usage"]["prompt_tokens"],
-                completion_tokens=res["usage"]["completion_tokens"],
-                total_tokens=res["usage"]["total_tokens"],
-                raw_response=res.to_dict_recursive(),
-            )
+        pass
 
 
 @register_llm(provider="openai")
@@ -241,33 +213,4 @@ def handle_streaming_response(api_response: OpenAIObject) -> Iterator[LLMRespons
     """
     Accumulate chunk deltas into a full response. Returns the full message.
     """
-    response = {"role": None, "response": "", "raw_response": ""}
-
-    chunk: OpenAIObject
-    for chunk in api_response:  # noqa
-        response["raw_response"] = chunk.to_dict_recursive()
-        delta = chunk.choices[0]["delta"]
-        response["model"] = chunk.model
-        if chunk.get("usage"):
-            response["prompt_tokens"] = chunk.usage.get("prompt_tokens")
-            response["completion_tokens"] = chunk.usage.get("completion_tokens")
-            response["total_tokens"] = chunk.usage.get("total_tokens")
-
-        if "role" in delta:
-            response["role"] = delta["role"]
-
-        if delta.get("function_call"):
-            fn_call = delta.get("function_call")
-            if "function_call" not in response["data"]:
-                response["data"]["function_call"] = {"name": None, "arguments": ""}
-            if "name" in fn_call:
-                response["data"]["function_call"]["name"] = fn_call.name
-            if "arguments" in fn_call:
-                response["data"]["function_call"]["arguments"] += (
-                    fn_call.arguments or ""
-                )
-
-        if "content" in delta:
-            response["response"] += delta.content or ""
-
-        yield LLMResponse(**response)
+    pass

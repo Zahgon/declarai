@@ -52,22 +52,17 @@ class RedisMessageHistory(BaseChatMessageHistory):
     @property
     def key(self) -> str:
         """Construct the record key to use"""
-        return self.key_prefix + self.session_id
+        pass
 
     @property
     def history(self) -> List[Message]:
         """Retrieve the messages from Redis"""
-        _items = self.redis_client.lrange(self.key, 0, -1)
-        items = [json.loads(m.decode("utf-8")) for m in _items[::-1]]
-        messages = [Message.parse_obj(obj=dict_item) for dict_item in items]
-        return messages
+        pass
 
     def add_message(self, message: Message) -> None:
         """Append the message to the record in Redis"""
-        self.redis_client.lpush(self.key, json.dumps(message.dict()))
-        if self.ttl:
-            self.redis_client.expire(self.key, self.ttl)
+        pass
 
     def clear(self) -> None:
         """Clear session memory from Redis"""
-        self.redis_client.delete(self.key)
+        pass

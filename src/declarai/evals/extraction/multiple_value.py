@@ -9,7 +9,7 @@ def multi_value_extraction(text: str) -> List[str]:
     :param text: content to extract phone number from
     :return: The phone numbers that where identified in the input text
     """
-    return Declarai.magic(text=text)
+    pass
 
 
 multi_value_extraction_kwargs = {

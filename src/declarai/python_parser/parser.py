@@ -63,37 +63,22 @@ class PythonParser:
     @property
     @memoized(maxsize=1)
     def signature_kwargs(self) -> Dict[ArgName, ArgType]:
-        return {
-            param.name: param.annotation
-            for param in dict(self._signature.parameters).values()
-            if param.name != "self"
-        }
+        pass
 
     @property
     @memoized(maxsize=1)
     def signature_return(self) -> Optional[SignatureReturn]:
-        return_annotation = self._signature.return_annotation
-        if return_annotation == inspect._empty:
-            return SignatureReturn()
-        string_schema = type_annotation_to_str_schema(self._signature.return_annotation)
-        return SignatureReturn(
-            name=str(self._signature.return_annotation),
-            str_schema=string_schema,
-            type_=self._signature.return_annotation,
-        )
+        pass
 
     @property
     @memoized(maxsize=1)
     def magic(self) -> Magic:
-        func_str = inspect.getsource(self.decorated)
-        if "magic(" not in func_str:
-            return Magic()
-        return extract_magic_args(func_str)
+        pass
 
     @property
     @memoized(maxsize=1)
     def return_name(self) -> str:
-        return self.magic.return_name or self.docstring_return[0] or "declarai_result"
+        pass
 
     @property
     @memoized(maxsize=1)
@@ -104,13 +89,7 @@ class PythonParser:
         - return reference in docstring
         - return referenced in magic placeholder  # TODO: Address magic reference as well.
         """
-        return any(
-            [
-                self.docstring_return[0],
-                self.docstring_return[1],
-                self.signature_return,
-            ]
-        )
+        pass
 
     @property
     @memoized(maxsize=1)
@@ -119,38 +98,7 @@ class PythonParser:
         Except for the following types, a dedicated output parsing
         behavior is required to return the expected return type of the task.
         """
-        return any(
-            [
-                self.docstring_return[0],
-                self.signature_return.name
-                not in (
-                    None,
-                    "<class 'str'>",
-                    "<class 'int'>",
-                    "<class 'float'>",
-                    "<class 'bool'>",
-                ),
-            ]
-        )
+        pass
 
     def parse(self, raw_result: str):
-        if self.has_structured_return_type:
-            parsed_result = parse_raw_as(dict, raw_result)
-            root_key = self.return_name or "declarai_result"
-            parsed_result = parsed_result[root_key]
-        else:
-            parsed_result = raw_result
-
-        if self.signature_return_type:
-            try:
-                return parse_obj_as(self.signature_return_type, parsed_result)
-            except ValidationError:
-                raise OutputParsingError(
-                    f"\nFailed parsing result into type:\n"
-                    f"{self.signature_return_type}\n"
-                    "----------------------------------\n"
-                    f"raw_result:\n"
-                    f"{raw_result}"
-                )
-        else:
-            return parsed_result
+        pass

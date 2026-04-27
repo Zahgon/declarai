@@ -38,7 +38,7 @@ def structured_strict_complex(name: str, skills: List[str]) -> BusinessProfile:
     :param skills: The skills of the person
     :return: The generated business profile
     """
-    return Declarai.magic(name=name, skills=skills)
+    pass
 
 
 structured_strict_complex_kwargs = {

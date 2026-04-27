@@ -68,21 +68,21 @@ class FutureTask:
         """
         Returns the populated prompt that was populated by the task
         """
-        return self.__populated_prompt
+        pass
 
     @property
     def compiled_template(self) -> str:
         """
         Returns the compiled template that was populated by the task
         """
-        return self.__compiled_template
+        pass
 
     @property
     def task_kwargs(self) -> Dict[str, Any]:
         """
         Returns the kwargs that were passed to the task
         """
-        return self.__kwargs
+        pass
 
 
 class Task(BaseTask):
@@ -118,7 +118,7 @@ class Task(BaseTask):
              the compiled template
 
         """
-        return self.operator.compile(**kwargs)
+        pass
 
     def plan(self, **kwargs) -> FutureTask:
         """
@@ -128,32 +128,13 @@ class Task(BaseTask):
         Returns:
              a FutureTask that can be used to execute the task in a lazy manner
         """
-
-        populated_prompt = self.compile(**kwargs)
-        return FutureTask(
-            self.__call__,
-            kwargs=kwargs,
-            compiled_template=self.compile(),
-            populated_prompt=populated_prompt,
-        )
+        pass
 
     def _exec(self, kwargs) -> Any:
-        if self.operator.streaming:
-            stream = self.stream_handler(self.operator.predict(**kwargs))
-            self.llm_stream_response = stream
-            return self.llm_stream_response
-        else:
-            self.llm_response = self.operator.predict(**kwargs)
-            return self.operator.parse_output(self.llm_response.response)
+        pass
 
     def _exec_middlewares(self, kwargs) -> Any:
-        if self.middlewares:
-            exec_with_middlewares = None
-            for middleware in self.middlewares:
-                exec_with_middlewares = middleware(self, self._call_kwargs)
-            if exec_with_middlewares:
-                return exec_with_middlewares()
-        return self._exec(kwargs)
+        pass
 
     def __call__(
         self, *, llm_params: LLMParamsType = None, **kwargs
@@ -229,20 +210,4 @@ class TaskDecorator:
             (Task): the task that was created
 
         """
-        operator_type = resolve_operator(self.llm, operator_type="task")
-
-        def wrap(_func: Callable) -> Task:
-            operator = operator_type(
-                parsed=PythonParser(_func),
-                llm=self.llm,
-                llm_params=llm_params,
-                streaming=streaming,
-            )
-            llm_task = Task(operator=operator, middlewares=middlewares)
-            llm_task.__name__ = _func.__name__
-            return llm_task
-
-        if func is None:
-            return wrap
-
-        return wrap(func)
+        pass

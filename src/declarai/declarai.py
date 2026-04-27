@@ -74,19 +74,7 @@ class Declarai:
             stream: bool = None,
             request_timeout: int = None,
         ):
-            warnings.warn(
-                "Declarai.openai is deprecated. Will be removed in 0.2.*. Please use `import declarai; declarai.openai`",
-                DeprecationWarning,
-            )
-            openai(
-                model=model,
-                version=version,
-                openai_token=openai_token,
-                headers=headers,
-                timeout=timeout,
-                stream=stream,
-                request_timeout=request_timeout,
-            )
+            pass
 
         @staticmethod
         def azure_openai(
@@ -99,20 +87,7 @@ class Declarai:
             stream: bool = None,
             request_timeout: int = None,
         ):
-            warnings.warn(
-                "Declarai.azure_openai is deprecated. Will be removed in 0.2.*. Please use `import declarai; declarai.azure_openai`",
-                DeprecationWarning,
-            )
-            azure_openai(
-                deployment_name=deployment_name,
-                azure_openai_key=azure_openai_key,
-                azure_openai_api_base=azure_openai_api_base,
-                api_version=api_version,
-                headers=headers,
-                timeout=timeout,
-                stream=stream,
-                request_timeout=request_timeout,
-            )
+            pass
 
     @overload
     def __init__(
@@ -169,16 +144,7 @@ def openai(
     Returns:
         Declarai: Initialized Declarai context.
     """
-    return Declarai(
-        provider=ProviderOpenai,
-        model=model,
-        version=version,
-        openai_token=openai_token,
-        headers=headers,
-        timeout=timeout,
-        stream=stream,
-        request_timeout=request_timeout,
-    )
+    pass
 
 
 def azure_openai(
@@ -207,17 +173,7 @@ def azure_openai(
     Returns:
         DeclaraiContext: Initialized Declarai context.
     """
-    return Declarai(
-        provider=ProviderAzureOpenai,
-        model=deployment_name,
-        azure_openai_key=azure_openai_key,
-        azure_openai_api_base=azure_openai_api_base,
-        api_version=api_version,
-        headers=headers,
-        timeout=timeout,
-        stream=stream,
-        request_timeout=request_timeout,
-    )
+    pass
 
 
 def register_llm(provider: str, llm_cls: Type[LLM], model: str = None):
@@ -254,8 +210,7 @@ def register_operator(
 
 
 def _patch_back_compat():
-    Declarai.openai = openai
-    Declarai.azure_openai = azure_openai
+    pass
 
 
 if SUPPORT_018_BACK_COMPAT:

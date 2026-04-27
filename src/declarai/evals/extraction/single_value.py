@@ -9,7 +9,7 @@ def single_value_extraction(text: str) -> List[str]:
     :param text: content to extract phone number from
     :return: The phone numbers that are used in the email
     """
-    return Declarai.magic(text=text)
+    pass
 
 
 single_value_extraction_kwargs = {
